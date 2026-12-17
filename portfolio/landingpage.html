@@ -598,7 +598,7 @@
       .stats {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         margin-top: 26px;
         gap: 12px
       }
@@ -3882,13 +3882,151 @@
         max-width: calc(1540px / var(--sec-zoom))
       }
     }
+  
+    /* ===== Hero: download resume button ===== */
+    .cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px
+    }
+
+    .btn-resume {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: 600 13px/1 Inter, sans-serif;
+      letter-spacing: .02em;
+      text-decoration: none;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 32%, transparent);
+      transition: transform .15s, box-shadow .15s
+    }
+
+    .btn-resume svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .btn-resume:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 42%, transparent)
+    }
+
+    .btn-resume:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    /* ===== Minimal top navigation ===== */
+    .topnav {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 6px 0 16px;
+      max-width: calc(100% - 140px);
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      background: color-mix(in srgb, var(--panel) 72%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: 0 6px 20px rgba(19, 49, 128, .08)
+    }
+
+    .tn-brand {
+      font: 400 16px/1 Anton, sans-serif;
+      letter-spacing: .06em;
+      color: var(--accent);
+      text-decoration: none;
+      padding-right: 10px;
+      margin-right: 4px;
+      border-right: 1px solid var(--line)
+    }
+
+    .topnav ul {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .topnav ul::-webkit-scrollbar {
+      display: none
+    }
+
+    .topnav li a {
+      display: block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: 500 12.5px/1 Inter, sans-serif;
+      color: var(--mute);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .15s, background .15s
+    }
+
+    .topnav li a:hover {
+      color: var(--ink)
+    }
+
+    .topnav li a.is-active {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--accent) 14%, transparent)
+    }
+
+    .topnav a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    @media(max-width:600px) {
+      .tn-brand {
+        display: none
+      }
+
+      .topnav {
+        padding-left: 6px
+      }
+
+      .topnav li a {
+        padding: 8px 10px;
+        font-size: 12px
+      }
+    }
   </style>
 </head>
 
 <body>
   <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode">◐</button>
+  <nav class="topnav" id="topnav" aria-label="Main">
+    <a class="tn-brand" href="#home" aria-label="Back to top">CPM</a>
+    <ul>
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#projects" data-nav="projects">Projects</a></li>
+      <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
   <div class="hold">
-    <header class="hero">
+    <header class="hero" id="home">
       <div class="glow"></div>
       <h1 class="disp big" aria-label="Portfolio">Portfolio</h1>
       <canvas id="gl" aria-hidden="true"></canvas>
@@ -3901,10 +4039,15 @@
           <p class="role">BSIT Business Analytics student<br>Data analytics &amp; full-stack developer</p>
           <p class="bio">I analyze data and build working systems, from Excel, Tableau and SQL reports to AI-powered
             mobile apps. Dean’s Lister with a national competition project.</p>
-          <span class="avail"><span class="dot"></span>Open for internships</span>
+          <div class="cta">
+            <a class="btn-resume" href="assets/General.pdf" download="Christian-Paul-Mendoza-Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
+              Download Resume
+            </a>
+            <span class="avail"><span class="dot"></span>Open for internships</span>
+          </div>
         </div>
         <div class="stats">
-          <div class="stat"><b>90.12%</b><span>accuracy on the SEÑAS gesture model</span></div>
           <div class="stat"><b>3</b><span>full systems built</span></div>
           <div class="stat"><b>6</b><span>data, AI and network certifications</span></div>
         </div>
@@ -4848,20 +4991,43 @@
         const sizes = winRefs.map(w => ({ w: w.offsetWidth || 280, h: w.offsetHeight || 180 }));
         const n = winRefs.length;
         const slots = n <= 4 ? WIN_SCATTER_4 : WIN_SCATTER_5;
-        const targetH = 660;
+        const targetH = 820;
 
-        // Scatter windows across the desktop stage so each is visible instead of stacked in one pile
+        // Scatter: big windows first. Each window tries a grid of spots across the whole stage and takes the one
+        // that overlaps the others least, staying close to its preferred slot so the arrangement feels intentional.
+        const placed = [], pos = new Array(n);
+        winRefs.forEach((w, i) => {
+          if (w.dataset.dragged === '1' && !forceReset) {
+            const x = parseFloat(w.style.left) || 8, y = parseFloat(w.style.top) || 8;
+            pos[i] = { x, y }; placed.push({ x, y, w: sizes[i].w, h: sizes[i].h });
+          }
+        });
+        const order = sizes.map((_, i) => i).sort((a, b) => sizes[b].w * sizes[b].h - sizes[a].w * sizes[a].h);
+        order.forEach(i => {
+          if (pos[i]) return;
+          const sz = sizes[i], sp = slots[i % slots.length];
+          const availX = Math.max(8, sw - sz.w - 16), availY = Math.max(8, targetH - sz.h - 16);
+          const px = 8 + sp.rx * availX, py = 8 + sp.ry * availY;
+          let best = null;
+          for (let gy = 0; gy <= 8; gy++) for (let gx = 0; gx <= 10; gx++) {
+            const x = 8 + gx / 10 * availX, y = 8 + gy / 8 * availY;
+            let ov = 0;
+            placed.forEach(q => {
+              const ox = Math.max(0, Math.min(x + sz.w, q.x + q.w) - Math.max(x, q.x));
+              const oy = Math.max(0, Math.min(y + sz.h, q.y + q.h) - Math.max(y, q.y));
+              ov += ox * oy;
+            });
+            const score = ov + 0.12 * ((x - px) * (x - px) + (y - py) * (y - py));
+            if (!best || score < best.score) best = { x, y, score };
+          }
+          pos[i] = { x: best.x, y: best.y }; placed.push({ x: best.x, y: best.y, w: sz.w, h: sz.h });
+        });
+
         let maxWinBottom = targetH;
         winRefs.forEach((w, i) => {
-          const sz = sizes[i], sp = slots[i % slots.length];
-          const availX = Math.max(8, sw - sz.w - 16);
-          const availY = Math.max(8, targetH - sz.h - 16);
-          const defX = 8 + sp.rx * availX;
-          const defY = 8 + sp.ry * availY;
-          let x = (w.dataset.dragged === '1' && !forceReset) ? (parseFloat(w.style.left) || defX) : defX;
-          let y = (w.dataset.dragged === '1' && !forceReset) ? (parseFloat(w.style.top) || defY) : defY;
-          x = Math.max(8, Math.min(Math.max(8, sw - sz.w - 8), x));
-          y = Math.max(8, y);
+          const sz = sizes[i];
+          const x = Math.max(8, Math.min(Math.max(8, sw - sz.w - 8), pos[i].x));
+          const y = Math.max(8, pos[i].y);
           maxWinBottom = Math.max(maxWinBottom, y + sz.h + 16);
           w.style.left = Math.round(x) + 'px';
           w.style.top = Math.round(y) + 'px';
@@ -5680,7 +5846,8 @@
           renderer.render(scene, cam);
         }
         let cur = 0, on = false, raf = 0, lastT = performance.now();
-        const prog = () => cl(-track.getBoundingClientRect().top / (track.offsetHeight - innerHeight));
+        const EARLY = 260; /* px of scroll (about 2 mouse-wheel notches) the animation starts BEFORE the section pins; raise for earlier, 0 = original */
+        const prog = () => cl((EARLY - track.getBoundingClientRect().top) / (track.offsetHeight - innerHeight + EARLY));
         function loop(now = performance.now()) {
           const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
           cur += (prog() - cur) * (1 - Math.exp(-9 * dt));
@@ -5690,9 +5857,23 @@
         size(); render(0);
         new MutationObserver(() => { buildTexts(); render(cur) }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { buildTexts(); render(cur) });
-        new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { lastT = performance.now(); raf = requestAnimationFrame(loop) } }, { rootMargin: '100px' }).observe(track);
+        new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { lastT = performance.now(); raf = requestAnimationFrame(loop) } }, { rootMargin: '400px' }).observe(track);
         new ResizeObserver(() => { size(); render(cur) }).observe(cv);
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.topnav [data-nav]'));
+      var ids = links.map(function (a) { return a.getAttribute('data-nav') });
+      var secs = ids.map(function (id) { return document.getElementById(id) });
+      function setActive(id) { links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === id) }) }
+      function update() {
+        var mid = innerHeight * .4, cur = ids[0];
+        secs.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= mid) cur = ids[i] });
+        setActive(cur);
+      }
+      addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
     })();
   </script>
 </body>
