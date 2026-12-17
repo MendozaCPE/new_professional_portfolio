@@ -2101,17 +2101,70 @@
       outline-offset: 2px
     }
 
-    /* Desktop: top tab bar sits ABOVE the windows (one centered row), tool dock sits a little lower */
+    /* Desktop: the tab bar sits above the windows and stays pinned just under the main nav while browsing them */
     @media(min-width:901px) {
-      .stage-wrap {
-        position: relative;
-        padding: 64px 0 44px
+      #projects {
+        overflow: clip
       }
 
-      .taskbar-dock {
-        top: 0;
+      .stage-wrap {
+        padding: 0 0 8px
+      }
+
+      .stage {
+        min-height: 0;
+        margin-top: -150px /* cancels the tab bar's extra bottom margin so the layout does not move */
+      }
+
+      .win--overview {
+        max-width: clamp(310px, 33%, 420px)
+      }
+
+      .win--tools {
+        max-width: min(330px, 100%)
+      }
+
+      .win--media {
+        width: clamp(320px, 34%, 480px)
+      }
+
+      .win--empty {
+        width: clamp(300px, 32%, 420px)
+      }
+
+      .win--links {
+        width: clamp(260px, 26%, 330px)
+      }
+
+      .stage-wrap .taskbar-dock {
+        position: sticky;
+        top: calc(92px / var(--proj-zoom));
+        left: auto;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        order: -1;
+        align-self: center;
         width: max-content;
-        max-width: 100%
+        max-width: 100%;
+        margin: 4px 0 156px /* the extra 150px makes the pinned tabs stop well above the tool dock */
+      }
+
+      .stage-wrap .taskbar {
+        padding: 4px;
+        gap: 2px;
+        -webkit-backdrop-filter: blur(16px) saturate(170%);
+        backdrop-filter: blur(16px) saturate(170%)
+      }
+
+      .stage-wrap .tab {
+        padding: 6px 11px;
+        gap: 6px;
+        font-size: 11.5px
+      }
+
+      .stage-wrap .close-all-btn {
+        padding: 6px 13px;
+        font-size: 11px
       }
 
       .taskbar {
@@ -2123,10 +2176,6 @@
 
       .taskbar::-webkit-scrollbar {
         display: none
-      }
-
-      .stage-wrap .tools-dock {
-        bottom: -30px
       }
     }
 
@@ -3866,7 +3915,8 @@
     /* Zoom out everything below the hero a little so it feels less cramped.
        Change --sec-zoom (1 = original size, .85 = more zoomed out). */
     :root {
-      --sec-zoom: .88
+      --sec-zoom: .88;
+      --proj-zoom: .78
     }
 
     @media(min-width:901px) {
@@ -3879,7 +3929,8 @@
       }
 
       #projects .wrap {
-        max-width: calc(1540px / var(--sec-zoom))
+        zoom: var(--proj-zoom);
+        max-width: calc(1540px / var(--proj-zoom))
       }
     }
   
@@ -4010,11 +4061,77 @@
         font-size: 12px
       }
     }
+  
+    /* nav: resume button + theme toggle live on the right side of the bar */
+    .topnav {
+      padding: 0 6px 0 16px;
+      max-width: calc(100% - 32px)
+    }
+
+    .tn-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 6px;
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      flex: none
+    }
+
+    .topnav .btn-resume {
+      padding: 9px 16px;
+      font-size: 12.5px;
+      gap: 8px;
+      box-shadow: none
+    }
+
+    .topnav .btn-resume:hover {
+      transform: none;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent)
+    }
+
+    .topnav .mode {
+      position: static;
+      width: 30px;
+      height: 30px;
+      font-size: 15px;
+      flex: none;
+      background: transparent
+    }
+
+    @media(max-width:600px) {
+      .topnav .btn-resume span {
+        display: none
+      }
+
+      .topnav .btn-resume {
+        padding: 9px 10px
+      }
+
+      .tn-right {
+        padding-left: 6px
+      }
+    }
+  
+    /* Download Resume sits on top of the stats column in the hero */
+    .stats .btn-resume {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 13px 20px
+    }
+
+    @media(max-width:900px) {
+      .stats .btn-resume {
+        grid-column: 1 / -1;
+        margin-bottom: 4px
+      }
+    }
   </style>
 </head>
 
 <body>
-  <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode">◐</button>
   <nav class="topnav" id="topnav" aria-label="Main">
     <a class="tn-brand" href="#home" aria-label="Back to top">CPM</a>
     <ul>
@@ -4024,6 +4141,9 @@
       <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
+    <div class="tn-right">
+      <button class="mode" id="mode" type="button" aria-label="Switch between light and dark mode">◐</button>
+    </div>
   </nav>
   <div class="hold">
     <header class="hero" id="home">
@@ -4040,14 +4160,14 @@
           <p class="bio">I analyze data and build working systems, from Excel, Tableau and SQL reports to AI-powered
             mobile apps. Dean’s Lister with a national competition project.</p>
           <div class="cta">
-            <a class="btn-resume" href="assets/General.pdf" download="Christian-Paul-Mendoza-Resume.pdf">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
-              Download Resume
-            </a>
             <span class="avail"><span class="dot"></span>Open for internships</span>
           </div>
         </div>
         <div class="stats">
+          <a class="btn-resume" href="assets/General.pdf" download="Christian-Paul-Mendoza-Resume.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" /></svg>
+            Download Resume
+          </a>
           <div class="stat"><b>3</b><span>full systems built</span></div>
           <div class="stat"><b>6</b><span>data, AI and network certifications</span></div>
         </div>
@@ -4991,47 +5111,47 @@
         const sizes = winRefs.map(w => ({ w: w.offsetWidth || 280, h: w.offsetHeight || 180 }));
         const n = winRefs.length;
         const slots = n <= 4 ? WIN_SCATTER_4 : WIN_SCATTER_5;
-        const targetH = 820;
-
-        // Scatter: big windows first. Each window tries a grid of spots across the whole stage and takes the one
-        // that overlaps the others least, staying close to its preferred slot so the arrangement feels intentional.
-        const placed = [], pos = new Array(n);
-        winRefs.forEach((w, i) => {
-          if (w.dataset.dragged === '1' && !forceReset) {
-            const x = parseFloat(w.style.left) || 8, y = parseFloat(w.style.top) || 8;
-            pos[i] = { x, y }; placed.push({ x, y, w: sizes[i].w, h: sizes[i].h });
-          }
+        // Wide, low desktop layout: windows spread across as many columns as the width allows (up to 3), balanced so the
+        // whole project fits on one screen. Neighbouring columns overlap only at the edges and are staggered vertically,
+        // so no title bar or main text is covered. Windows you have dragged keep the spot you put them in.
+        const GAP = 22, PAD = 8, DOCK = 84, STAGS = [0, 44, 16];
+        const avail = sw - PAD * 2;
+        const free = [], pinned = [];
+        winRefs.forEach((w, i) => ((w.dataset.dragged === '1' && !forceReset) ? pinned : free).push(i));
+        const plan = cc => {
+          const members = Array.from({ length: cc }, () => []), hs = Array.from({ length: cc }, (_, c) => (cc === 2 && c === 1 ? 60 : STAGS[c] || 0));
+          free.slice().sort((x, y) => sizes[y].h - sizes[x].h).forEach(i => {
+            let c = 0; for (let k = 1; k < cc; k++) if (hs[k] < hs[c]) c = k;
+            members[c].push(i); hs[c] += sizes[i].h + GAP;
+          });
+          members.forEach(m => m.sort((x, y) => x - y));
+          const colW = members.map(m => m.reduce((mx, i) => Math.max(mx, sizes[i].w), 0));
+          const sum = colW.reduce((x, y) => x + y, 0);
+          const ovl = cc > 1 ? Math.max(36, sum - avail) : 0;
+          return { cc, members, colW, ovl, ok: ovl <= 96, h: Math.max(...hs) };
+        };
+        let best = null;
+        for (let cc = Math.min(3, Math.max(1, free.length)); cc >= 1; cc--) { const pl = plan(cc); if (pl.ok || cc === 1) { best = pl; break } }
+        const { cc, members, colW, ovl } = best;
+        const total = colW.reduce((x, y) => x + y, 0) - ovl * (cc - 1);
+        const startX = PAD + Math.max(0, (avail - total) / 2);
+        const ALIGN = [[0, .6, .2], [.9, .1, .5], [.3, .8, .05]];
+        const pos = new Array(n);
+        members.forEach((m, c) => {
+          let y = PAD + (cc === 2 && c === 1 ? 60 : STAGS[c] || 0);
+          const colX = startX + colW.slice(0, c).reduce((x, y2) => x + y2, 0) - ovl * c;
+          m.forEach((i, k) => { pos[i] = { x: colX + (colW[c] - sizes[i].w) * ALIGN[c % 3][k % 3], y }; y += sizes[i].h + GAP });
         });
-        const order = sizes.map((_, i) => i).sort((a, b) => sizes[b].w * sizes[b].h - sizes[a].w * sizes[a].h);
-        order.forEach(i => {
-          if (pos[i]) return;
-          const sz = sizes[i], sp = slots[i % slots.length];
-          const availX = Math.max(8, sw - sz.w - 16), availY = Math.max(8, targetH - sz.h - 16);
-          const px = 8 + sp.rx * availX, py = 8 + sp.ry * availY;
-          let best = null;
-          for (let gy = 0; gy <= 8; gy++) for (let gx = 0; gx <= 10; gx++) {
-            const x = 8 + gx / 10 * availX, y = 8 + gy / 8 * availY;
-            let ov = 0;
-            placed.forEach(q => {
-              const ox = Math.max(0, Math.min(x + sz.w, q.x + q.w) - Math.max(x, q.x));
-              const oy = Math.max(0, Math.min(y + sz.h, q.y + q.h) - Math.max(y, q.y));
-              ov += ox * oy;
-            });
-            const score = ov + 0.12 * ((x - px) * (x - px) + (y - py) * (y - py));
-            if (!best || score < best.score) best = { x, y, score };
-          }
-          pos[i] = { x: best.x, y: best.y }; placed.push({ x: best.x, y: best.y, w: sz.w, h: sz.h });
-        });
-
-        let maxWinBottom = targetH;
+        pinned.forEach(i => { pos[i] = { x: parseFloat(winRefs[i].style.left) || PAD, y: parseFloat(winRefs[i].style.top) || PAD } });
+        let maxWinBottom = 0;
         winRefs.forEach((w, i) => {
           const sz = sizes[i];
-          const x = Math.max(8, Math.min(Math.max(8, sw - sz.w - 8), pos[i].x));
-          const y = Math.max(8, pos[i].y);
-          maxWinBottom = Math.max(maxWinBottom, y + sz.h + 16);
+          const x = Math.max(PAD, Math.min(Math.max(PAD, sw - sz.w - PAD), pos[i].x)), y = Math.max(PAD, pos[i].y);
+          maxWinBottom = Math.max(maxWinBottom, y + sz.h);
           w.style.left = Math.round(x) + 'px';
           w.style.top = Math.round(y) + 'px';
         });
+        maxWinBottom += DOCK;
 
         const sh = Math.ceil(maxWinBottom);
         stage.style.height = sh + 'px';
@@ -5392,6 +5512,18 @@
         
         syncFocusAndTabs();
         layoutAllWindows(true);
+        // Re-tidy the columns whenever a window changes height (e.g. a screenshot finishes loading)
+        if (window._winRO) window._winRO.disconnect();
+        let roRaf = 0;
+        let roSig = '';
+        window._winRO = new ResizeObserver(() => {
+          cancelAnimationFrame(roRaf);
+          roRaf = requestAnimationFrame(() => {
+            const sig = winRefs.map(w => Math.round(w.offsetWidth / 4) + 'x' + Math.round(w.offsetHeight / 4)).join();
+            if (sig === roSig) return; roSig = sig; layoutAllWindows(false);
+          });
+        });
+        winRefs.forEach(w => window._winRO.observe(w));
 
         const red = isReduced();
         trackAnim(appsLayer, [{ opacity: 0 }, { opacity: 1 }], { duration: red ? 120 : 260, easing: 'ease-out' });
